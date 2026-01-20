@@ -31,6 +31,10 @@ While popular, recent reports have highlighted significant legal and ethical ris
 
 ---
 
+> **NOTE: I wrote a small [wiki](https://github.com/tadeh85/byte-yield/wiki) to help configure the apps.**
+
+---
+
 ## 🚀 Getting Started
 
 ### Prerequisites
