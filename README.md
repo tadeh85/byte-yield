@@ -1,6 +1,6 @@
 # 💸 Passive Income & Bandwidth Sharing Docker Cluster
 
-> **✅ Status: UPDATED & TESTED as of January 20, 2026**
+> **✅ Status: UPDATED & TESTED as of January 28, 2026**
 
 A complete Docker Compose setup to run multiple passive income and bandwidth sharing applications simultaneously. This setup is designed to be lightweight and compatible with **Raspberry Pi (ARM)**, **Linux (x86)**, and **Windows (Docker Desktop)**.
 
@@ -16,7 +16,7 @@ Using them helps support the maintenance of this repository at no extra cost to 
 | :--- | :--- | :--- |
 | **[Honeygain](https://join.honeygain.com/ALEDM1C292)** | Shares unused internet bandwidth. | PayPal, JMPT (Crypto) |
 | **[Pawns.app](https://pawns.app/?r=tadeh)** | Share bandwidth and complete surveys. | PayPal, Bitcoin, Gift Cards |
-| **[EarnApp](https://earnapp.com/i/bzhXxJSk)** | automated bandwidth sharing. | PayPal, Amazon Gift Cards |
+| **[EarnApp](https://earnapp.com/i/bzhXxJSk)** | Automated bandwidth sharing. | PayPal, Amazon Gift Cards |
 | **[Traffmonetizer](https://traffmonetizer.com/?aff=1689105)** | Sells unused traffic to marketing agencies. | USDT, Bitcoin, Payoneer, WebMoney |
 | **[Bitping](https://app.bitping.com/dashboard)** | Network monitoring and uptime testing node. | Bitcoin (Lightning Network), DRIP |
 | **Repocket** | Share internet connection. | PayPal, Wise |
@@ -32,6 +32,25 @@ While popular, recent reports have highlighted significant legal and ethical ris
 ---
 
 > **NOTE: I wrote a small [wiki](https://github.com/tadeh85/byte-yield/wiki) to help configure the apps.**
+
+---
+
+## 🛠 PacketShare Custom Image
+**Why am I using a custom image for PacketShare?**
+The official PacketShare Docker image is currently broken/unstable on certain architectures. To ensure stability, I have built a multi-arch image (`tadeh85/packetshare`) that fixes these issues and works on both x86 and ARM. I will try to keep this updated.
+
+**"I don't trust your image, I want to build it myself"**
+Totally understandable! I have left the `Dockerfile` inside the source folders. You can build it locally using this command:
+
+```bash
+# For x86
+docker build -t local/packetshare ./x86/packetshare/
+
+# For ARM
+docker build -t local/packetshare ./arm/packetshare/
+```
+
+_After building, simply change `image: tadeh85/packetshare:latest` to image: `local/packetshare` in your docker-compose.yml file._
 
 ---
 
