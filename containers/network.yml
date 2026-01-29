@@ -1,0 +1,59 @@
+services:
+  honeygain:
+    image: honeygain/honeygain:latest
+    container_name: honeygain
+    restart: unless-stopped
+    command: -tou-accept -email ${HONEYGAIN_EMAIL} -pass ${HONEYGAIN_PASSWORD} -device ${DEVICE_NAME}
+
+  paws:
+    image: iproyal/pawns-cli:latest
+    container_name: pawns
+    restart: unless-stopped
+    command: -email=${PAWNS_EMAIL} -password=${PAWNS_PASSWORD} -device-name=${DEVICE_NAME} -device-id=${PAWNS_DEVICE_ID} -accept-tos
+
+  earnapp:
+    image: madereddy/earnapp
+    container_name: earnapp
+    restart: unless-stopped
+    environment:
+      EARNAPP_UUID: ${EARNAPP_UUID}
+
+  traffmonetizer:
+    image: ${TRAFFMONETIZER_IMAGE} 
+    container_name: traffmonetizer
+    restart: unless-stopped
+    command: start accept --token ${TRAFFMONETIZER_TOKEN}
+
+  bitping:
+    image: bitping/bitpingd:latest
+    container_name: bitping
+    restart: unless-stopped
+    environment:
+      BITPING_EMAIL: ${BITPING_EMAIL}
+      BITPING_PASSWORD: ${BITPING_PASSWORD}
+    volumes:
+      - bitping_data:/root/.bitpingd
+
+  repocket:
+    image: repocket/repocket
+    container_name: repocket
+    restart: always
+    environment:
+      RP_EMAIL: ${RP_EMAIL}
+      RP_API_KEY: ${RP_API_KEY}
+
+  earnfm:
+    image: earnfm/earnfm-client:latest
+    container_name: earnfm
+    restart: unless-stopped
+    environment:
+      EARNFM_TOKEN: ${EARNFM_TOKEN}
+
+  packetshare:
+    image: tadeh85/packetshare:latest
+    container_name: packetshare
+    restart: unless-stopped
+    command: -accept-tos -email=${PS_USER} -password=${PS_PASS}
+
+volumes:
+  bitping_data:

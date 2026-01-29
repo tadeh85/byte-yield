@@ -31,9 +31,33 @@
 
 ---
 
+## 💾 Architecture
+
+This stack utilizes a clean, modular structure to organize services and scripts.
+
+```text
+byte-yield/
+├── containers/             # Docker Compose files
+│   ├── network.yml         # Main stack (Honeygain, Pawns, EarnApp, etc.)
+│   ├── extensions.yml      # Browser Node stack (Chromium for Titan, Kaisar, etc.)
+│   └── .env.example        # Template for environment variables
+├── packetshare/            # Custom Build Contexts
+│   ├── arm/                # Dockerfile for Raspberry Pi/ARM
+│   └── x86/                # Dockerfile for Standard PC/AMD64
+├── setup/                  # Automation Scripts
+│   ├── docker.sh           # Installs Docker engine & Compose
+│   └── init.sh             # Generates env vars, detects CPU, sets up UUIDs
+```
+
+**Note**: I utilize a custom Docker image for PacketShare (`tadeh85/packetshare`) to resolve stability issues present in the official image. Source Dockerfiles are included in the repo for those who wish to build locally. [Wiki](https://github.com/tadeh85/byte-yield/wiki/PacketShare-Custom-Image)
+
+---
+
 ## 📡 Supported Networks
 
 > **Transparency Note:** This project is free and open-source. The links below are referral links, which help support the maintenance of this repository. Using them often grants you a **starting bonus** (e.g., $5 on Honeygain).
+
+### 🐳 Main Containers (`network.yml`)
 
 | Network Container | Function | Payout Methods |
 | :--- | :--- | :--- |
@@ -41,111 +65,84 @@
 | **[Pawns.app](https://tinyurl.com/9pmfnyuv)** | Bandwidth & Surveys | PayPal, Bitcoin, Gift Cards |
 | **[EarnApp](https://tinyurl.com/4myzvrrd)** | Bandwidth Sharing | PayPal, Amazon Gift Cards |
 | **[Traffmonetizer](https://tinyurl.com/4uda9fdr)** | Traffic Monetization | USDT, BTC, Payoneer |
-| **[Titan Network](https://tinyurl.com/j79nzm2n)** | Decentralized Cloud (DePIN) | TNT (Crypto) |
 | **[Bitping](https://app.bitping.com/dashboard)** | Network Monitoring | Bitcoin (Lightning), DRIP |
 | **[Repocket](https://repocket.co/)** | Bandwidth Sharing | PayPal, Wise |
 | **[EarnFM](hhttps://tinyurl.com/57hdf9tz)** | Bandwidth Sharing | PayPal, Crypto, Gift Cards |
-| **[PacketShare](https://tinyurl.com/nhjmu4u5)** | Bandwidth Sharing | PayPal |
+| **[PacketShare](https://tinyurl.com/nhjmu4u5)** ⚠️| Bandwidth Sharing | PayPal |
 
 > **⚠️ Service Alert (Jan 29, 2026):** **PacketShare** is currently experiencing significant stability issues and network errors. While the container is included for completeness, you may experience connection failures until the provider resolves their backend issues.
-> 
----
-
-## 💾 Architecture
-
-This stack utilizes a directory-based structure to handle different architectures cleanly.
-
-```text
-byte-yield/
-├── arm/                # ARM64 (Raspberry Pi) configurations
-├── x86/                # AMD64 (Standard PC/Server) configurations
-├── tools/              # Monitoring & Utilities (Glances, Dozzle)
-├── setup/              # Setup scripts
-└── compose.yml         # Main entry point
-```
-
-**Note**: I utilize a custom Docker image for PacketShare (`tadeh85/packetshare`) to resolve stability issues present in the official image. Source Dockerfiles are included in the repo for those who wish to build locally. [Wiki](https://github.com/tadeh85/byte-yield/wiki/PacketShare-Custom-Image)
-
+>
 
 ### 🚫 A Note on MystNodes (Mysterium)
 You will notice **MystNodes is explicitly excluded** from this repository. 
 While popular, recent reports have highlighted significant legal and ethical risks regarding the traffic allowed on their network. 
 * **Reason:** [Reports of Child Exploitation Material (CSAM) distribution via MystNodes exit nodes.](https://www.reddit.com/r/MysteriumNetwork/comments/1fbg37b/child_porn_distribution_via_mystnodes_confirmed/?share_id=DvsX2fhpSmhlOUCFj79ZU&utm_medium=ios_app&utm_name=ioscss&utm_source=share&utm_term=1)
 * **Policy:** For the safety of the host (you), this container is not included.
+---
 
+### 🌐 Browser-Based Nodes (`extensions.yml`)
+
+Some newer DePIN networks only run as **Browser Extensions**. To run these in a headless Docker environment (like a VPS or Raspberry Pi), we use a **Chromium** container with a web-accessible GUI.
+
+| Extension | Function | Link |
+| :--- | :--- | :--- |
+| **[Titan Network](https://tinyurl.com/j79nzm2n)** | Bandwidth/Compute | [Install Extension](https://edge.titannet.io/) |
+| [**Kaisar Network**](https://tinyurl.com/2rz5red7) | Decentralized AI Compute | [Install Extension](https://zero.kaisar.io/) |
+| [**Bless Network**](https://tinyurl.com/muz5yj3v) | Bandwidth Sharing | [Install Extension](https://bless.network/) |
+
+> **Setup:** These run inside the `chrome` container listed below. You must open the browser GUI (http://your-ip:5800) and install them manually.
 
 ---
 
-## 🚀 Getting Started
+## 🚀 Installation
 
-### Prerequisites
-* [Docker](https://docs.docker.com/get-docker/) installed.
-* [Docker Compose](https://docs.docker.com/compose/install/) installed.
+1. Prerequisites
 
-### ⚡ Quick Setup (Optional)
-If you are on a fresh Linux / Raspberry Pi install, I have included a helper script to automatically install Docker and move it to `/opt`.
-
+If you are on a fresh Linux / Raspberry Pi install, use our helper script to install Docker and prepare the directory:
 ```bash
-# Make the script executable and run it
 chmod +x ./setup/docker.sh
 ./setup/docker.sh
 ```
 
-### 1. Installation
+2. Setup & Configuration
 
-Clone this repository:
+Clone the repository and run the initialization script. This script will **detect your CPU architecture (ARM vs x86)** and **generate necessary UUIDs for you**.
+
 ```bash
-git clone https://github.com/tadeh85/byte-yield.git
+git clone [https://github.com/tadeh85/byte-yield.git](https://github.com/tadeh85/byte-yield.git)
 cd byte-yield
+
+# Run the magic setup script
+chmod +x ./setup/init.sh
+./setup/init.sh
 ```
 
-### 2. Configuration
+3. Edit Credentials
 
-**For ARM**:
-1. Copy the example environment file:
-    ```bash
-    cd arm
-    cp .env.example .env
-    ```
+Open the generated environment file and fill in your emails, tokens, and passwords.
 
-2. Edit the `.env` file with your specific credentials:
-    ```bash
-    nano .env
-    ```
-    _You will need to register for each service separately to get your Tokens/UUIDs._
+```bash
+nano .env
+```
 
-3. Running the Containers
-    ```bash
-    docker compose up -d
-    ```
+4. Deploy
 
-**For PC / Server (x86_64) or Windows**:
-1. Copy the example environment file:
-    ```bash
-    cd x86
-    cp .env.example .env
-    ```
+To run the **Main Network Stack:**
+```bash
+docker compose -f containers/network.yml up -d
+```
 
-2. Edit the `.env` file with your specific credentials:
-    ```bash
-    nano .env
-    ```
-    _You will need to register for each service separately to get your Tokens/UUIDs._
+To run the **Browser Extension Stack:**
 
-3. Running the Containers
-    ```bash
-    docker compose up -d
-    ```
-
-<u>**Note for Windows Users**</u>
-If you are running *Docker Desktop on Windows*, simply use the standard compose.yml in the x86 folder. Ensure your WSL2 backend is running correctly.
+```bash
+docker compose -f containers/extensions.yml up -d
+```
+_Access the Browser GUI at `http://your-ip:5800` to install extensions._
 
 ---
 ## 📊 Optional: Tools & Monitoring
 
 I have included a `tools` folder containing a separate Compose file for useful utilities:
-
-* **Honeygain Autoclaim**: Automatically claims the daily "lucky pot" credits.
 
 * **Dozzle**: A real-time log viewer for your containers (view logs in your browser).
 

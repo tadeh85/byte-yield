@@ -1,0 +1,17 @@
+services:
+  chrome:
+    image: jlesage/chromium:latest
+    container_name: chrome
+    restart: unless-stopped
+    ports:
+      - "5800:5800" # GUI Access
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=${TIMEZONE}
+    volumes:
+      - chrome_config:/config
+    shm_size: "2gb" # Important for Chrome stability!
+
+volumes:
+  chrome_config:
