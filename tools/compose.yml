@@ -1,0 +1,24 @@
+services:
+# Glances
+  glances:
+    image: nicolargo/glances:latest-full
+    container_name: glances
+    restart: always
+    ports:
+      - 61208-61209:61208-61209
+    environment:
+      - TZ=America/Argetina/Buenos_Aires
+      - GLANCES_OPT=-w -d
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro # Docker runtime
+    pid: host
+
+# Dozzle
+  dozzle:
+    container_name: dozzle
+    image: amir20/dozzle:latest
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+    ports:
+      - 8080:8080
+    restart: unless-stopped
