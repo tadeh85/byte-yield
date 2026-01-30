@@ -1,11 +1,13 @@
 #!/bin/bash
+# Variables
+env_folder='./containers/'
 
 echo "🚀 Byte-Yield Setup Initialized..."
 
 # 1. Check if .env exists, if not, copy from example
-if [ ! -f .env ]; then
+if [ ! -f "$env_folder".env ]; then
     echo "📄 Creating .env file..."
-    cp .env.example .env
+    cp "$env_folder".env.example "$env_folder".env
 else
     echo "ℹ️  .env file already exists. Skipping creation."
 fi
@@ -25,12 +27,12 @@ else
 fi
 
 # Write the image variable to .env (Update if exists, Append if not)
-if grep -q "TRAFFMONETIZER_IMAGE=" .env; then
+if grep -q "TRAFFMONETIZER_IMAGE=" "$env_folder".env; then
     # Modify existing line
     if [[ "$OSTYPE" == "darwin"* ]]; then
-        sed -i '' "s|^TRAFFMONETIZER_IMAGE=.*|TRAFFMONETIZER_IMAGE=$TM_IMAGE|" .env
+        sed -i '' "s|^TRAFFMONETIZER_IMAGE=.*|TRAFFMONETIZER_IMAGE=$TM_IMAGE|" "$env_folder".env
     else
-        sed -i "s|^TRAFFMONETIZER_IMAGE=.*|TRAFFMONETIZER_IMAGE=$TM_IMAGE|" .env
+        sed -i "s|^TRAFFMONETIZER_IMAGE=.*|TRAFFMONETIZER_IMAGE=$TM_IMAGE|" "$env_folder".env
     fi
 else
     # Append to end
@@ -39,14 +41,14 @@ fi
 echo "🔧 Configured Traffmonetizer for $ARCH"
 
 # 3. Generate EarnApp UUID (Only if standard placeholder exists)
-if grep -q "EARNAPP_UUID=" .env && ! grep -q "sdk-node-" .env; then
+if grep -q "EARNAPP_UUID=" "$env_folder".env && ! grep -q "sdk-node-" "$env_folder".env; then
     echo "🎲 Generating unique EarnApp UUID..."
     UUID="sdk-node-$(head -c 1024 /dev/urandom | md5sum | tr -d ' -')"
     
     if [[ "$OSTYPE" == "darwin"* ]]; then
-        sed -i '' "s|^EARNAPP_UUID=.*|EARNAPP_UUID=$UUID|" .env
+        sed -i '' "s|^EARNAPP_UUID=.*|EARNAPP_UUID=$UUID|" "$env_folder".env
     else
-        sed -i "s|^EARNAPP_UUID=.*|EARNAPP_UUID=$UUID|" .env
+        sed -i "s|^EARNAPP_UUID=.*|EARNAPP_UUID=$UUID|" "$env_folder".env
     fi
     echo "✅ UUID Generated: $UUID"
 fi
