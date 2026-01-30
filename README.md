@@ -4,9 +4,9 @@
 ### High-Performance Passive Income Stack for Docker
 
 ![Docker](https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white)
-![Linux](https://img.shields.io/badge/Linux-FCC624?style=for-the-badge&logo=linux&logoColor=black)
-![Raspberry Pi](https://img.shields.io/badge/Raspberry%20Pi-C51A4A?style=for-the-badge&logo=Raspberry%20Pi&logoColor=white)
 ![Status](https://img.shields.io/badge/Status-Stable-success?style=for-the-badge)
+![Tested On](https://img.shields.io/badge/Tested_On-Raspberry_Pi_4-C51A4A?style=for-the-badge&logo=Raspberry%20Pi&logoColor=white)
+![Tested On](https://img.shields.io/badge/Tested_On-Linux_(x86)-FCC624?style=for-the-badge&logo=linux&logoColor=black)
 
 <p align="center">
   <a href="#-architecture">Architecture</a> •
@@ -144,6 +144,8 @@ _Access the Browser GUI at `http://your-ip:5800` to install extensions._
 ## 📊 Optional: Tools & Monitoring
 
 I have included a `tools` folder containing a separate Compose file for useful utilities:
+
+![dashboard](./images/dashboard.png)
 
 * **Dozzle**: A real-time log viewer for your containers (view logs in your browser).
 
