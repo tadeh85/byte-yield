@@ -10,13 +10,15 @@ else
     echo "ℹ️  .env file already exists. Skipping creation."
 fi
 
-# 2. Detect Architecture & Set Traffmonetizer Image
+# 2. Detect Architecture, set Traffmonetizer Image & Setup Emulation
 ARCH=$(uname -m)
 TM_IMAGE=""
 
 if [[ "$ARCH" == "aarch64" || "$ARCH" == "arm64" ]]; then
     echo "✅ Detected ARM64 (Raspberry Pi)"
     TM_IMAGE="traffmonetizer/cli_v2:arm64v8"
+    chmod +x ./setup/emulation.sh
+    ./setup/emulation.sh
 else
     echo "✅ Detected x86_64 (Standard PC)"
     TM_IMAGE="traffmonetizer/cli_v2:latest"

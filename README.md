@@ -67,7 +67,8 @@ byte-yield/
 | **[Traffmonetizer](https://tinyurl.com/4uda9fdr)** | Traffic Monetization | USDT, BTC, Payoneer |
 | **[Bitping](https://app.bitping.com/dashboard)** | Network Monitoring | Bitcoin (Lightning), DRIP |
 | **[Repocket](https://repocket.co/)** | Bandwidth Sharing | PayPal, Wise |
-| **[EarnFM](hhttps://tinyurl.com/57hdf9tz)** | Bandwidth Sharing | PayPal, Crypto, Gift Cards |
+| **[EarnFM](https://tinyurl.com/57hdf9tz)** | Bandwidth Sharing | Crypto |
+| **[Antgain](https://tinyurl.com/kf65ck4h)** | Bandwidth Sharing | PayPal, Crypto, Gift Cards |
 | **[PacketShare](https://tinyurl.com/nhjmu4u5)** ⚠️| Bandwidth Sharing | PayPal |
 
 > **⚠️ Service Alert (Jan 29, 2026):** **PacketShare** is currently experiencing significant stability issues and network errors. While the container is included for completeness, you may experience connection failures until the provider resolves their backend issues.

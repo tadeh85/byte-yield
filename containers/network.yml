@@ -55,5 +55,13 @@ services:
     restart: unless-stopped
     command: -accept-tos -email=${PS_USER} -password=${PS_PASS}
 
+  antgain:
+    restart: unless-stopped
+    container_name: antgain
+    image: pinors/antgain-cli:latest
+    platform: linux/amd64
+    environment:
+      - ANTGAIN_API_KEY=${ANTGAIN_API_KEY}
+
 volumes:
   bitping_data:
