@@ -63,7 +63,7 @@ byte-yield/
 | :--- | :--- | :--- |
 | **[Honeygain](https://tinyurl.com/yh22mked)** | Bandwidth Sharing | PayPal, JMPT (Crypto) |
 | **[Pawns.app](https://tinyurl.com/9pmfnyuv)** | Bandwidth & Surveys | PayPal, Bitcoin, Gift Cards |
-| **[EarnApp](https://tinyurl.com/4myzvrrd)** | Bandwidth Sharing | PayPal, Amazon Gift Cards |
+| ~~**[EarnApp](https://tinyurl.com/4myzvrrd)**~~ | ~~Bandwidth Sharing~~ | ~~PayPal, Amazon Gift Cards~~ |
 | **[Traffmonetizer](https://tinyurl.com/4uda9fdr)** | Traffic Monetization | USDT, BTC, Payoneer |
 | **[Bitping](https://app.bitping.com/dashboard)** | Network Monitoring | Bitcoin (Lightning), DRIP |
 | **[Repocket](https://repocket.co/)** | Bandwidth Sharing | PayPal, Wise |
@@ -73,6 +73,12 @@ byte-yield/
 
 > **⚠️ Service Alert (Jan 29, 2026):** **PacketShare** is currently experiencing significant stability issues and network errors. While the container is included for completeness, you may experience connection failures until the provider resolves their backend issues.
 >
+
+> **⏸️ Temporary Suspension (Apr 5, 2026): EarnApp Linux Version Disabled**
+>
+> We have temporarily disabled Earnapp Linux connections to our servers. During this time, users with our Linux version installed will be unable to connect and will not see earnings from those devices. We currently do not have an estimated timeline for restoration and will notify you once the connection has been reestablished.
+>
+> *— Earnapp team. Thank you for your patience.*
 
 ### 🚫 A Note on MystNodes (Mysterium)
 You will notice **MystNodes is explicitly excluded** from this repository. 
@@ -88,8 +94,11 @@ Some newer DePIN networks only run as **Browser Extensions**. To run these in a 
 | Extension | Function | Link |
 | :--- | :--- | :--- |
 | **[Titan Network](https://tinyurl.com/j79nzm2n)** | Bandwidth/Compute | [Install Extension](https://edge.titannet.io/) |
-| [**Kaisar Network**](https://tinyurl.com/2rz5red7) | Decentralized AI Compute | [Install Extension](https://zero.kaisar.io/) |
+| ~~[**Kaisar Network**](https://tinyurl.com/2rz5red7)~~ | ~~Decentralized AI Compute~~ | ~~[Install Extension](https://zero.kaisar.io/)~~ |
 | [**Bless Network**](https://tinyurl.com/muz5yj3v) | Bandwidth Sharing | [Install Extension](https://bless.network/) |
+
+> **🚨 Security Warning: Kaisar Network Removed**
+> Kaisar Network has been removed from this stack due to reported security concerns. According to a [post by the Kaisar Network team](https://x.com/KaisarNetwork/status/2033477460403400781), and comments from the community, at least one user reported losing **2 ETH**. Until this situation is clarified, we strongly advise against running this node.
 
 > **Setup:** These run inside the `chrome` container listed below. You must open the browser GUI (http://your-ip:5800) and install them manually.
 
@@ -192,6 +201,6 @@ This software is provided "as is", without warranty of any kind.
 
 <div align="center">
 
-[🐛 Report a Bug](https://www.google.com/search?q=https://github.com/tadeh85/byte-yield/issues) • [⭐ Star this Repo](https://github.com/tadeh85/byte-yield)
+[🐛 Report a Bug](https://github.com/tadeh85/byte-yield/issues) • [⭐ Star this Repo](https://github.com/tadeh85/byte-yield)
 
 </div>
