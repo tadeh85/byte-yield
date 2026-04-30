@@ -11,12 +11,12 @@ services:
     restart: unless-stopped
     command: -email=${PAWNS_EMAIL} -password=${PAWNS_PASSWORD} -device-name=${DEVICE_NAME} -device-id=${PAWNS_DEVICE_ID} -accept-tos
 
-  earnapp:
-    image: madereddy/earnapp
-    container_name: earnapp
-    restart: unless-stopped
-    environment:
-      EARNAPP_UUID: ${EARNAPP_UUID}
+#  earnapp:
+#    image: madereddy/earnapp
+#    container_name: earnapp
+#    restart: unless-stopped
+#    environment:
+#      EARNAPP_UUID: ${EARNAPP_UUID}
 
   traffmonetizer:
     image: ${TRAFFMONETIZER_IMAGE} 
